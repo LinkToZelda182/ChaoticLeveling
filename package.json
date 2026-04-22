@@ -25,11 +25,26 @@
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.5.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0",
     "prettier": "^3.8.3",
     "typescript-eslint": "^8.59.0"
   },
   "lint-staged": {
-    "*.{ts,tsx,js,jsx}": ["eslint --fix", "prettier --write"],
-    "*.{json,md,css}": ["prettier --write"]
-    }
+    "shared/src/**/*.{ts,tsx}": [
+      "npm run lint -w shared",
+      "prettier --write"
+    ],
+    "server/src/**/*.{ts,tsx}": [
+      "npm run lint -w server",
+      "prettier --write"
+    ],
+    "client/src/**/*.{ts,tsx}": [
+      "npm run lint -w client",
+      "prettier --write"
+    ],
+    "*.{json,md,css}": [
+      "prettier --write"
+    ]
+  }
 }
